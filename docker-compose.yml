@@ -18,7 +18,7 @@ services:
     networks:
       - network
   workflow-dapr:
-    image: "daprio/daprd:1.11.0"
+    image: "daprio/daprd:1.19.2"
     command: ["./daprd",
      "-app-id", "basic-workflows",
      "-app-port", "5065",
@@ -36,7 +36,7 @@ services:
   # Dapr placement service
   ############################
   placement:
-    image: "daprio/dapr:1.11.0"
+    image: "daprio/dapr:1.19.2"
     command: ["./placement", "-port", "50006"]
     ports:
       - "50006:50006"
@@ -46,7 +46,7 @@ services:
   # Redis state store
   ############################
   redis:
-    image: "redis:alpine"
+    image: "redis:7.4.2-alpine"
     ports:
       - "6380:6379"
     networks:

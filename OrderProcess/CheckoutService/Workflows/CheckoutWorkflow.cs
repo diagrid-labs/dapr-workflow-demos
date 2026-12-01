@@ -1,7 +1,6 @@
 using CheckoutService.Activities;
 using CheckoutService.Models;
 using Dapr.Workflow;
-using Microsoft.DurableTask;
 
 namespace CheckoutService.Workflows
 {
@@ -64,7 +63,7 @@ namespace CheckoutService.Workflows
                     nameof(UpdateInventoryActivity),
                     inventoryRequest);
             }
-            catch (TaskFailedException)
+            catch (WorkflowTaskFailedException)
             {
                 // The inventory is insufficient, notify the user,
                 // perform the compensation action (refund), and end the workflow.
