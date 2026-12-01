@@ -396,3 +396,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Shared CI scripts, checked out by the dapr-smoke workflow (copy them here to run smoke scripts locally)
+.ci-shared/
