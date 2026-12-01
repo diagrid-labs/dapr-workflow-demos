@@ -10,9 +10,26 @@ Demos applications that use the Dapr Workflow building block.
 
 ## Prerequisites
 
-1. [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
-2. [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/)
-   - Ensure that you're using v1.15 (or higher) of the Dapr runtime and the CLI.
+1. [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+2. [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) v1.19.1 or higher, with Dapr runtime 1.19.2.
+   - If you already initialized an older Dapr version, remove it first:
+
+     ```bash
+     dapr uninstall
+     ```
+
+   - Initialize Dapr with the runtime version these demos are tested with (Docker needs to be running):
+
+     ```bash
+     dapr init --runtime-version 1.19.2
+     ```
+
+   - Check the versions. The output should show `Runtime version: 1.19.2`:
+
+     ```bash
+     dapr --version
+     ```
+
 3. A REST client, such as [cURL](https://curl.se/), or the VSCode [REST client extension](https://marketplace.visualstudio.com/items?itemName=humao.rest-client).
 
     > The VSCode REST client is configured as a recommended extension when opening this repo in VSCode.
@@ -80,7 +97,6 @@ graph TB
     "lastUpdatedAt": "2023-06-19T13:19:18.333226200Z",
     "runtimeStatus": "COMPLETED",
     "properties": {
-        "dapr.workflow.custom_status": "",
         "dapr.workflow.input": "\"World\"",
         "dapr.workflow.output": "\"Ciao World\""
     }
@@ -145,7 +161,6 @@ graph TB
     "lastUpdatedAt": "2023-06-19T13:21:08.647482Z",
     "runtimeStatus": "COMPLETED",
     "properties": {
-        "dapr.workflow.custom_status": "",
         "dapr.workflow.input": "\"World\"",
         "dapr.workflow.output": "\"Hello Hi Konnichiwa World\""
         }
@@ -214,7 +229,6 @@ graph TB
     "lastUpdatedAt": "2023-06-19T13:22:42.093666600Z",
     "runtimeStatus": "COMPLETED",
     "properties": {
-        "dapr.workflow.custom_status": "",
         "dapr.workflow.input": "[\"Amsterdam\",\"Chicago\",\"New York\"]",
         "dapr.workflow.output": "[\"Hi Amsterdam\",\"Hola Chicago\",\"Guten Tag New York\"]"
         }
@@ -279,7 +293,6 @@ graph TB
     "lastUpdatedAt": "2023-06-19T13:24:23.016307900Z",
     "runtimeStatus": "COMPLETED",
     "properties": {
-        "dapr.workflow.custom_status": "",
         "dapr.workflow.input": "10",
         "dapr.workflow.output": "\"Hey 10\""
         }
@@ -347,7 +360,6 @@ graph TB
         "lastUpdatedAt": "2023-06-19T13:25:59.768925500Z",
         "runtimeStatus": "COMPLETED",
         "properties": {
-            "dapr.workflow.custom_status": "",
             "dapr.workflow.input": "{\"DateTime\": \"2023-05-29T13:44:00+00:00\", \"Name\": \"World\"}",
             "dapr.workflow.output": "\"Guten Tag World at 2023-05-29 15:44:00\""
         }
@@ -416,7 +428,6 @@ graph TB
         "lastUpdatedAt": "2023-07-27T11:35:55.694310900Z",
         "runtimeStatus": "RUNNING",
         "properties": {
-            "dapr.workflow.custom_status": "",
             "dapr.workflow.input": "\"World\""
         }
     }
@@ -448,7 +459,7 @@ graph TB
    ```
 
     ```bash
-    curl -i -X POST http://localhost:3500/v1.0/workflows/dapr/1234f/raiseEvent/ \
+    curl -i -X POST http://localhost:3500/v1.0/workflows/dapr/1234f/raiseEvent/approval-event \
      -H "Content-Type: application/json" \
      -d '{"IsApproved":true}'
    ```
@@ -467,7 +478,6 @@ graph TB
         "lastUpdatedAt": "2023-07-27T11:50:19.172489800Z",
         "runtimeStatus": "COMPLETED",
         "properties": {
-            "dapr.workflow.custom_status": "",
             "dapr.workflow.input": "\"World\"",
             "dapr.workflow.output": "\"Hello World\""
         }
@@ -588,7 +598,7 @@ Set the `isPaymentSuccess` config item to "true" before continuing.
     If the quantity of the items is not 0, clear the inventory by running:
 
     ```bash
-    curl -X POST http://localhost:5064/inventory/clear
+    curl -X DELETE http://localhost:5064/inventory
     ```
 
 3. Try ordering 100 paperclips while the inventory is not sufficient. Start the `CheckoutWorkflow` via the Workflow HTTP API:
@@ -629,7 +639,7 @@ Set the `isPaymentSuccess` config item to "true" before continuing.
     "properties": {
         "dapr.workflow.custom_status": "\"Stopped order process due to insufficient inventory.\"",
         "dapr.workflow.input": "{\"Name\": \"Paperclips\", \"Quantity\": 125}",
-        "dapr.workflow.output": "{\"Processed\":false}"
+        "dapr.workflow.output": "{\"processed\":false}"
         }
     }
     ```
@@ -680,9 +690,8 @@ Set the `isPaymentSuccess` config item to "true" before continuing.
     "lastUpdatedAt": "2023-06-19T13:35:53.644632200Z",
     "runtimeStatus": "COMPLETED",
     "properties": {
-        "dapr.workflow.custom_status": "",
         "dapr.workflow.input": "{\"Name\": \"Paperclips\",\"Quantity\": 25}",
-        "dapr.workflow.output": "{\"Processed\":true}"
+        "dapr.workflow.output": "{\"processed\":true}"
         }
     }
     ```

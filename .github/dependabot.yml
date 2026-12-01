@@ -1,14 +1,30 @@
 version: 2
 updates:
-  - package-ecosystem: "nuget"
-    directory: "/OrderProcess"
+  - package-ecosystem: nuget
+    directories:
+      - "/BasicWorkflowSamples"
+      - "/BasicWorkflowSamples.Tests"
+      - "/OrderProcess/CheckoutService"
+      - "/OrderProcess/CheckoutService.Tests"
+      - "/OrderProcess/PaymentService"
     schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 10
-  - package-ecosystem: "nuget"
+      interval: weekly
+    groups:
+      dapr:
+        patterns:
+          - "Dapr.*"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
     directory: "/BasicWorkflowSamples"
     schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 10
+      interval: weekly
+
+  - package-ecosystem: docker-compose
+    directory: "/"
+    schedule:
+      interval: weekly
