@@ -7,19 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddDaprClient();
-builder.Services.AddDaprWorkflow(options =>
-{
-    // Note that it's also possible to register a lambda function as the workflow
-    // or activity implementation instead of a class.
-    options.RegisterWorkflow<CheckoutWorkflow>();
-
-    // These are the activities that get invoked by the workflow(s).
-    options.RegisterActivity<NotifyActivity>();
-    options.RegisterActivity<CheckInventoryActivity>();
-    options.RegisterActivity<ProcessPaymentActivity>();
-    options.RegisterActivity<RefundPaymentActivity>();
-    options.RegisterActivity<UpdateInventoryActivity>();
-});
+// Workflows and activities are registered by the Dapr.Workflow source generator.
+builder.Services.AddDaprWorkflow(_ => { });
 
 // Dapr uses a random port for gRPC by default. If we don't know what that port
 // is (because this app was started separate from dapr), then assume 50001.
