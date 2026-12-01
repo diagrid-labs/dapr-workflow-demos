@@ -2,41 +2,41 @@ using CheckoutService.Activities;
 using CheckoutService.Models;
 using CheckoutService.Workflows;
 using Dapr.Workflow;
-using FluentAssertions;
 using NSubstitute;
+using Xunit;
 
 namespace CheckoutService.Tests;
 
 public class CheckoutWorkflowTests
 {
     [Fact]
-    public async void GivenInventoryIsTooLow_WhenCallingCheckInventory_ThenWorkflowResultShouldBeFalse()
+    public async Task GivenInventoryIsTooLow_WhenCallingCheckInventory_ThenWorkflowResultShouldBeFalse()
     {
         var workflowContext = GetContextWithInventoryResultIsNotProcessed();
         var checkoutWorkflow = new CheckoutWorkflow();
         var orderItem = new OrderItem("Test", 1);
         var workflowResult = await checkoutWorkflow.RunAsync(workflowContext, orderItem);
-        workflowResult.Processed.Should().BeFalse();
+        Assert.False(workflowResult.Processed);
     }
 
     [Fact]
-    public async void GivenInventoryIsEnough_WhenCallingCheckInventory_ThenWorkflowResultShouldBeTrue()
+    public async Task GivenInventoryIsEnough_WhenCallingCheckInventory_ThenWorkflowResultShouldBeTrue()
     {
         var workflowContext = GetContextWithInventoryResultIsProcessedAndSuccessfulPayment();
         var checkoutWorkflow = new CheckoutWorkflow();
         var orderItem = new OrderItem("Test", 1);
         var workflowResult = await checkoutWorkflow.RunAsync(workflowContext, orderItem);
-        workflowResult.Processed.Should().BeTrue();
+        Assert.True(workflowResult.Processed);
     }
 
     [Fact]
-    public async void GivenPaymentProcessIsUnsuccessful_WhenCallingProcessPaymentActivity_ThenWorkflowResultShouldBeFalse()
+    public async Task GivenPaymentProcessIsUnsuccessful_WhenCallingProcessPaymentActivity_ThenWorkflowResultShouldBeFalse()
     {
         var workflowContext = GetContextWithInventoryResultIsProcessedAndUnsuccessfulPayment();
         var checkoutWorkflow = new CheckoutWorkflow();
         var orderItem = new OrderItem("Test", 1);
         var workflowResult = await checkoutWorkflow.RunAsync(workflowContext, orderItem);
-        workflowResult.Processed.Should().BeFalse();
+        Assert.False(workflowResult.Processed);
     }
 
     private static WorkflowContext GetContextWithInventoryResultIsProcessedAndSuccessfulPayment()
