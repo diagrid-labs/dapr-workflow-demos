@@ -1,0 +1,47 @@
+# Calls the shared reusable workflows in diagrid-labs/.github (see ci/README.md there).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: diagrid-labs/.github/.github/workflows/dotnet-build-test.yml@v1
+    with:
+      build-targets: |
+        dapr-workflow-demos.sln
+        OrderProcess/OrderProcess.sln
+      test-projects: |
+        BasicWorkflowSamples.Tests/BasicWorkflowSamples.Tests.csproj
+        OrderProcess/CheckoutService.Tests/CheckoutService.Tests.csproj
+
+  smoke:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: smoke-basic
+            command: ci/smoke-basic.sh
+          - name: smoke-orderprocess
+            command: ci/smoke-orderprocess.sh
+    name: ${{ matrix.name }}
+    uses: diagrid-labs/.github/.github/workflows/dapr-smoke.yml@v1
+    with:
+      smoke-command: ${{ matrix.command }}
+      dapr-runtime-version: "1.19.2"
+
+  notify:
+    needs: [build, smoke]
+    if: failure() && github.event_name == 'schedule'
+    permissions:
+      issues: write
+    uses: diagrid-labs/.github/.github/workflows/notify-scheduled-failure.yml@v1
