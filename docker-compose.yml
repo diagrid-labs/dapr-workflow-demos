@@ -46,7 +46,7 @@ services:
   # Redis state store
   ############################
   redis:
-    image: "redis:7.4.2-alpine"
+    image: "redis:8.12.0-alpine"
     ports:
       - "6380:6379"
     networks:
