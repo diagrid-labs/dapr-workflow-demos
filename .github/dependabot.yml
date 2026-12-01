@@ -13,6 +13,13 @@ updates:
       dapr:
         patterns:
           - "Dapr.*"
+    ignore:
+      # Swashbuckle.AspNetCore is held at 10.3.1: 11.x conflicts with Microsoft.AspNetCore.OpenApi 10.
+      - dependency-name: "Swashbuckle.AspNetCore"
+        update-types: ["version-update:semver-major"]
+      # The ASP.NET Core packages follow the target framework (net10.0). 11.x needs net11.0.
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
@@ -23,8 +30,16 @@ updates:
     directory: "/BasicWorkflowSamples"
     schedule:
       interval: weekly
+    ignore:
+      # CI doesn't build the images and the repo stays on .NET 10, so don't offer the 11.0 aspnet/sdk images.
+      - dependency-name: "mcr.microsoft.com/dotnet/*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: docker-compose
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      # The Dapr runtime only moves together with ci.yml, the README and the devcontainer
+      # (docker-compose.yml:21,39), so Dependabot doesn't bump it on its own.
+      - dependency-name: "daprio/*"
