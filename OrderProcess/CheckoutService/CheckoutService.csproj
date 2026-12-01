@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Dapr.AspNetCore" Version="1.19.1" />
     <PackageReference Include="Dapr.Client" Version="1.19.1" />
     <PackageReference Include="Dapr.Workflow" Version="1.19.1" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
