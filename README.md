@@ -710,6 +710,41 @@ Start the CheckoutWorkflow with:
 2. A failing payment (set the `isPaymentSuccess` configuration item to "false").
 3. Shut down the PaymentService completely (check the logs for the retry attempts).
 
+## Inspect the workflows with the Dapr Dev Dashboard
+
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. Look at the `CheckoutWorkflow` you just started, its activities and their inputs and outputs. The other workflow samples in this repo show up the same way.
+
+Install it on macOS or Linux:
+
+```sh
+curl -sSL https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh | sh
+```
+
+Or on Windows (PowerShell):
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.ps1 | iex
+```
+
+Start it while the demo is running:
+
+```sh
+diagrid-dev-dashboard
+```
+
+It opens your browser at `http://localhost:9090`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow overview" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow detail" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-light.png">
+</picture>
+
+
 ## Resources
 
 1. [Dapr Workflow overview](https://docs.dapr.io/developing-applications/building-blocks/workflow/workflow-overview/).
