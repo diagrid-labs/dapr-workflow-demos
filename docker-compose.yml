@@ -36,7 +36,7 @@ services:
   # Dapr placement service
   ############################
   placement:
-    image: "daprio/dapr:1.19.2"
+    image: "daprio/dapr:1.19.3"
     command: ["./placement", "-port", "50006"]
     ports:
       - "50006:50006"
