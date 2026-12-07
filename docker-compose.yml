@@ -18,7 +18,7 @@ services:
     networks:
       - network
   workflow-dapr:
-    image: "daprio/daprd:1.19.2"
+    image: "daprio/daprd:1.19.3"
     command: ["./daprd",
      "-app-id", "basic-workflows",
      "-app-port", "5065",
